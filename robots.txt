@@ -1,9 +1,17 @@
 User-agent: *
 Allow: /
+Disallow: /lib/
+Disallow: /data/
+Disallow: /includes/
+Disallow: /api/inquiry.php
 
-# Rechtliche Seiten nicht indexieren
-Disallow: /impressum.html
-Disallow: /datenschutz.html
+User-agent: Googlebot
+Allow: /
 
-# Sitemap
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://www.backstage-comedy.de/sitemap.xml
