@@ -2,7 +2,9 @@
 
 Offizielles Repository der Website **[backstage-comedy.de](https://www.backstage-comedy.de)** – Münchens monatliche Stand-up Comedy Show im Backstage München.
 
-Dieses Projekt enthält den vollständigen statischen Quellcode der Website: HTML, CSS, JavaScript und alle lokal gehosteten Medien (Bilder, Logos). Die Seite ist bewusst ohne Build-Tool oder Framework gehalten und kann direkt auf jedem Webserver ausgeliefert werden.
+Dieses Projekt enthält den PHP-Quellcode der Website. Eventdaten liegen zentral in `data/events.json` und werden serverseitig in HTML, Meta-Daten und JSON-LD gerendert. Die Seite braucht PHP auf dem Webserver (z. B. All-inkl), aber kein Build-Tool.
+
+Lokal: `php -S 127.0.0.1:8088 router.php`
 
 ---
 

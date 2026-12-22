@@ -1,33 +1,51 @@
-# =============================================
-# Backstage Comedy Night München – .htaccess
-# SEO & Performance Optimierungen
-# =============================================
-
 Options -Indexes
+DirectoryIndex index.php index.html
 
-# -----------------------------------------------
-# 1. HTTPS erzwingen
-# -----------------------------------------------
 RewriteEngine On
+
+# HTTPS
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# -----------------------------------------------
-# 2. www erzwingen (www.backstage-comedy.de)
-# -----------------------------------------------
+# www
 RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# -----------------------------------------------
-# 3. Trailing Slash für Verzeichnisse
-# -----------------------------------------------
+# Interne App-Verzeichnisse sperren
+RewriteRule ^(lib|data|includes)/ - [F,L]
+
+# Bestehende 301s für alte externe Links beibehalten
+RewriteRule ^stand-up-comedy-muenchen/?$ / [R=301,L]
+RewriteRule ^comedy-club-muenchen/?$ / [R=301,L]
+
+# Dünne Keyword-Landingpages zusammenführen
+RewriteRule ^comedy-muenchen-heute/?$ /termine/ [R=301,L]
+RewriteRule ^comedy-muenchen-wochenende/?$ /termine/ [R=301,L]
+
+# Alte statische Pfade
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^shows/?$ /termine/ [R=301,L]
+RewriteRule ^shows/.+$ /archiv/ [R=301,L]
+RewriteRule ^location/?$ /backstage-muenchen-comedy/ [R=301,L]
+RewriteRule ^comedians(/.*)?$ / [R=301,L]
+RewriteRule ^blog(/.*)?$ / [R=301,L]
+
+# HTML-Alt-URLs auf PHP
+RewriteRule ^galerie\.html$ galerie.php [L]
+RewriteRule ^impressum\.html$ impressum.php [L]
+RewriteRule ^datenschutz\.html$ datenschutz.php [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Event-Detailseiten
+RewriteRule ^termine/([a-z0-9-]+)/?$ termine/event.php?slug=$1 [L,QSA]
+
+# Trailing Slash für Verzeichnisse
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteCond %{REQUEST_URI} !/$
 RewriteRule ^(.+)$ /$1/ [L,R=301]
 
-# -----------------------------------------------
-# 4. Browser-Caching
-# -----------------------------------------------
+ErrorDocument 404 /404.php
+
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/webp "access plus 1 year"
@@ -36,39 +54,22 @@ RewriteRule ^(.+)$ /$1/ [L,R=301]
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
-  ExpiresByType text/html "access plus 1 week"
-  ExpiresByType application/json "access plus 1 day"
-  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/html "access plus 1 hour"
 </IfModule>
 
-# -----------------------------------------------
-# 5. Gzip-Komprimierung
-# -----------------------------------------------
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css
   AddOutputFilterByType DEFLATE application/javascript application/json
   AddOutputFilterByType DEFLATE image/svg+xml application/xml
 </IfModule>
 
-# -----------------------------------------------
-# 6. Security-Header
-# -----------------------------------------------
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set X-XSS-Protection "1; mode=block"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
 
-# -----------------------------------------------
-# 7. Fehlerseiten
-# -----------------------------------------------
-ErrorDocument 404 /404.html
-
-# -----------------------------------------------
-# 8. MIME-Types für WebP
-# -----------------------------------------------
 <IfModule mod_mime.c>
   AddType image/webp .webp
 </IfModule>
